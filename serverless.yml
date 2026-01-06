@@ -1,0 +1,21 @@
+service: report-generator-service
+
+plugins:
+    - serverless-offline # for local development
+
+provider:
+    name: aws
+    runtime: nodejs20.x
+
+functions:
+    main:
+        handler: dist/serverless.handler
+        timeout: 30
+        memorySize: 128
+        events:
+            - http:
+                  method: ANY
+                  path: /
+            - http:
+                  method: ANY
+                  path: '{proxy+}'
